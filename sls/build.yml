@@ -1,0 +1,4 @@
+esbuild:
+  minify: true
+  sourcemap: false
+  bundle: true

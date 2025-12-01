@@ -1,0 +1,20 @@
+org: moullxndev
+service: api-template-serverless-middy
+
+provider: ${file(./sls/provider.yml)}
+build: ${file(./sls/build.yml)}
+
+package:
+  individually: true
+
+functions:
+  fileUpload:
+    handler: src/main/functions/file-upload.handler
+    events:
+      - httpApi: POST /file
+
+  users:
+    handler: src/main/functions/users.handler
+    events:
+      - httpApi: ANY /users
+      - httpApi: ANY /users/{param+}

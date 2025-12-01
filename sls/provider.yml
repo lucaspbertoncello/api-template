@@ -1,0 +1,4 @@
+name: aws
+runtime: nodejs22.x
+architecture: arm64
+region: us-east-1
